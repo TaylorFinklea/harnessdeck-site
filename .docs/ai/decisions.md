@@ -57,3 +57,21 @@ but drops Cloudflare's CDN/DDoS.
   Cloudflare→GitHub backend hop is encrypted. GitHub Pages presents a valid cert, so
   Full (strict) is fine.
 - SSL/TLS → Edge Certificates: enable **Always Use HTTPS** to redirect `http://`.
+
+## [2026-12-05] Retire this repo in favour of harness-deck `site/`
+
+**Context**: This page (July) drifted behind `site/` in the main repo (Nov):
+no `brew services`, `hdeck doctor`, or security section.
+
+**Decision**: Hand harnessdeck.finklea.dev to the harness-deck repo's Pages;
+replace this site with a redirect stub, drop `CNAME`, then archive.
+
+**Alternatives considered**: Porting the current content here — keeps two
+copies and splits the page from the screenshots/brand assets it reuses.
+
+**Rationale**: One page, next to the code and assets it describes, so it can't
+drift again. DNS is unchanged (both are project Pages on taylorfinklea.github.io).
+
+**Correction to [2026-07-15]**: use SSL mode **Full**, not Full (strict); with
+the proxy on GitHub never issues a cert for the custom hostname, so strict
+validation of the origin would fail.
