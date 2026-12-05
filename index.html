@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <title>harness-deck has moved</title>
 <link rel="canonical" href="https://harnessdeck.finklea.dev/">
-<meta http-equiv="refresh" content="0; url=https://harnessdeck.finklea.dev/">
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="hd.svg">
 <style>body{background:#0d0e16;color:#c0caf5;font:16px/1.6 ui-monospace,Menlo,monospace;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#7aa2f7}</style>
 </head>
 <body>
 <p>The harness-deck landing page now lives at <a href="https://harnessdeck.finklea.dev/">harnessdeck.finklea.dev</a>.</p>
+<script>
+// Only redirect when served from somewhere other than the domain itself, so a
+// stale custom-domain setting can never become a redirect loop.
+if (location.hostname !== "harnessdeck.finklea.dev") location.replace("https://harnessdeck.finklea.dev/");
+</script>
 </body>
 </html>
